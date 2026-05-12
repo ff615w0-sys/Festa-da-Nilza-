@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Festa da Nilza</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      background: linear-gradient(135deg, #ff4fd8, #8b5cf6);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow:hidden;
+    }
+
+    .card{
+      background:white;
+      width:90%;
+      max-width:420px;
+      padding:35px;
+      border-radius:25px;
+      text-align:center;
+      box-shadow:0 10px 30px rgba(0,0,0,0.25);
+      animation: aparecer 1s ease;
+      position:relative;
+      z-index:1;
+    }
+
+    @keyframes aparecer{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    h1{
+      color:#c026d3;
+      margin-bottom:10px;
+      font-size:32px;
+    }
+
+    p{
+      color:#555;
+      margin-bottom:20px;
+      font-size:17px;
+    }
+
+    input{
+      width:100%;
+      padding:14px;
+      border-radius:12px;
+      border:2px solid #d946ef;
+      outline:none;
+      margin-bottom:20px;
+      font-size:16px;
+    }
+
+    button{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:12px;
+      cursor:pointer;
+      font-size:17px;
+      font-weight:bold;
+      transition:0.3s;
+      margin-top:10px;
+    }
+
+    .entrar{
+      background:linear-gradient(90deg,#ff4fd8,#8b5cf6);
+      color:white;
+    }
+
+    .entrar:hover{
+      transform:scale(1.03);
+    }
+
+    .sim{
+      background:#d946ef;
+      color:white;
+    }
+
+    .nao{
+      background:#8b5cf6;
+      color:white;
+    }
+
+    .sim:hover,
+    .nao:hover{
+      transform:scale(1.03);
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    .emoji{
+      font-size:45px;
+      margin-bottom:10px;
+    }
+
+    /* POPUP */
+
+    .popup{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,0.55);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      z-index:999;
+      animation:fade 0.5s ease;
+    }
+
+    @keyframes fade{
+      from{
+        opacity:0;
+      }
+      to{
+        opacity:1;
+      }
+    }
+
+    .popup-card{
+      width:90%;
+      max-width:420px;
+      background:white;
+      padding:30px;
+      border-radius:25px;
+      position:relative;
+      text-align:center;
+      box-shadow:0 10px 35px rgba(0,0,0,0.3);
+      border:4px solid #d946ef;
+    }
+
+    .popup-card h2{
+      color:#c026d3;
+      margin-bottom:20px;
+      font-size:28px;
+    }
+
+    .info p{
+      color:#444;
+      font-size:17px;
+      line-height:1.6;
+      margin-bottom:5px;
+    }
+
+    .fechar{
+      position:absolute;
+      top:12px;
+      right:12px;
+      width:40px;
+      height:40px;
+      border:none;
+      border-radius:50%;
+      background:#ff4fd8;
+      color:white;
+      font-size:18px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .fechar:hover{
+      transform:scale(1.1);
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- POPUP DE INFORMAES -->
+
+  <div class="popup" id="popupInfo">
+
+    <div class="popup-card">
+
+      <button class="fechar" onclick="fecharPopup()"></button>
+
+      <h2> Festa da Nilza </h2>
+
+      <div class="info">
+
+        <p><strong> Preos</strong></p>
+        <p>Adulto: R$ 99,90</p>
+        <p>Crianas de 05 a 10 anos: R$ 44,90</p>
+
+        <br>
+
+        <p><strong> Data e horrio</strong></p>
+        <p>03/06/2026 s 20:30</p>
+
+        <br>
+
+        <p><strong> Endereo</strong></p>
+
+        <p>
+          R. Papa Joo XXIII, 1069<br>
+          Vila Cachoeirinha, Cachoeirinha RS
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- TELA 1 -->
+
+  <div class="card" id="tela1">
+
+    <div class="emoji"></div>
+
+    <h1>Vamos festejar a festa da Nilza!</h1>
+
+    <p>Digite seu nome para entrar</p>
+
+    <input type="text" id="nome" placeholder="Seu nome">
+
+    <button class="entrar" onclick="entrar()">
+      Entrar
+    </button>
+
+  </div>
+
+  <!-- TELA 2 -->
+
+  <div class="card hidden" id="tela2">
+
+    <div class="emoji"></div>
+
+    <h1>Voc vai na festa?</h1>
+
+    <p>Escolha uma opo abaixo</p>
+
+    <button class="sim" onclick="mandarMensagem(true)">
+      Quero entrar na festa 
+    </button>
+
+    <button class="nao" onclick="mandarMensagem(false)">
+      No quero entrar na festa 
+    </button>
+
+  </div>
+
+  <script>
+
+    let nomePessoa = "";
+
+    function fecharPopup(){
+      document.getElementById("popupInfo").style.display = "none";
+    }
+
+    function entrar(){
+
+      nomePessoa = document.getElementById("nome").value;
+
+      if(nomePessoa.trim() === ""){
+        alert("Digite seu nome!");
+        return;
+      }
+
+      document.getElementById("tela1").classList.add("hidden");
+      document.getElementById("tela2").classList.remove("hidden");
+    }
+
+    function mandarMensagem(vai){
+
+      let mensagem = "";
+
+      if(vai){
+        mensagem = `Ol Nilza! Eu sou ${nomePessoa} e quero entrar na festa `;
+      } else {
+        mensagem = `Ol Nilza! Eu sou ${nomePessoa} e no vou conseguir ir na festa `;
+      }
+
+      let numero = "5551993857792";
+
+      let url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+
+      window.open(url, "_blank");
+    }
+
+  </script>
+
+</body>
+</html>
